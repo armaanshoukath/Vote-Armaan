@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Armaan Shoukath — Cultural Secretary, SKMVM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#14111d;
+    --surface:#221d2f;
+    --surface-2:#2c2640;
+    --ink:#f6f1e7;
+    --ink-muted:#a79fc0;
+    --spotlight:#ffc857;
+    --marquee:#ff4d7e;
+    --line: rgba(246,241,231,0.14);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:var(--void);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--spotlight);
+  }
+
+  a, button{font-family:inherit;}
+
+  /* ---------- Ticket perforation divider ---------- */
+  .perf{
+    height:22px;
+    background-image: radial-gradient(circle, var(--void) 5px, transparent 5.5px);
+    background-size: 22px 22px;
+    background-position: center;
+    background-repeat: repeat-x;
+    position:relative;
+  }
+  .perf::before, .perf::after{
+    content:"";
+    position:absolute; top:0; bottom:0;
+    width:1px;
+    background: repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px);
+  }
+  .perf::before{left:24px;}
+  .perf::after{right:24px;}
+
+  /* ---------- Hero / Curtain ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    padding: 100px 24px;
+  }
+
+  .curtain{
+    position:absolute; top:0; bottom:0; width:52%;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--surface) 0px, var(--surface) 26px,
+        var(--surface-2) 26px, var(--surface-2) 52px),
+      linear-gradient(180deg, var(--surface) 0%, #191527 100%);
+    z-index:5;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    transition: transform 1.4s cubic-bezier(.77,0,.18,1);
+  }
+  .curtain-l{left:0; transform: translateX(0);}
+  .curtain-r{right:0; transform: translateX(0);}
+  .curtain-l.open{transform: translateX(-102%);}
+  .curtain-r.open{transform: translateX(102%);}
+  .curtain::after{
+    content:"";
+    position:absolute; top:0; bottom:0; left:0; right:0;
+    background: radial-gradient(ellipse at top, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 100%);
+  }
+
+  .hero-content{
+    position:relative; z-index:2;
+    max-width:760px;
+    text-align:center;
+    opacity:0;
+    transform: translateY(14px);
+    transition: opacity 1s ease 1.1s, transform 1s ease 1.1s;
+  }
+  .hero-content.show{opacity:1; transform:translateY(0);}
+
+  .spot-beam{
+    position:absolute; top:-20%; left:50%; transform:translateX(-50%);
+    width:900px; height:900px;
+    background: radial-gradient(circle, rgba(255,200,87,0.13) 0%, rgba(255,200,87,0) 60%);
+    z-index:1; pointer-events:none;
+  }
+
+  .hero h1{
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.04;
+    margin: 18px 0 20px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--spotlight);
+  }
+  .hero p.sub{
+    font-size:1.15rem;
+    color:var(--ink-muted);
+    max-width:520px;
+    margin:0 auto 36px;
+  }
+
+  .btn-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    padding:14px 26px;
+    border-radius:2px;
+    text-decoration:none;
+    cursor:pointer;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    transition: all 0.25s ease;
+  }
+  .btn.primary{
+    background:var(--spotlight);
+    color:#1a1610;
+    border-color:var(--spotlight);
+    font-weight:700;
+  }
+  .btn.primary:hover{background:#ffd37a;}
+  .btn:not(.primary):hover{border-color:var(--ink-muted); background:rgba(255,255,255,0.04);}
+
+  /* ---------- General section ---------- */
+  section{
+    padding: 90px 24px;
+    max-width:920px;
+    margin:0 auto;
+  }
+  .section-head{margin-bottom:48px; text-align:center;}
+  .section-head h2{font-size:clamp(1.8rem, 4vw, 2.6rem); margin-top:10px;}
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .about-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:32px;
+    border-radius:4px;
+  }
+  .about-card .big-num{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:3.4rem;
+    color:var(--spotlight);
+    line-height:1;
+  }
+  .about-card p{color:var(--ink-muted); margin-top:10px; font-size:0.95rem;}
+  .about-text p{color:var(--ink-muted); margin-bottom:16px;}
+  .about-text p strong{color:var(--ink); font-weight:600;}
+
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Manifesto / Playbill ---------- */
+  .program{
+    display:flex; flex-direction:column; gap:0;
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .act{
+    display:grid;
+    grid-template-columns: 110px 1fr;
+    gap:24px;
+    padding:30px 28px;
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+  }
+  .act:nth-child(even){background:var(--surface-2);}
+  .act:last-child{border-bottom:none;}
+  .act-label{
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    color:var(--marquee);
+    text-transform:uppercase;
+    padding-top:4px;
+  }
+  .act h3{font-size:1.25rem; margin-bottom:8px;}
+  .act p{color:var(--ink-muted); font-size:0.95rem;}
+
+  @media (max-width:640px){
+    .act{grid-template-columns: 1fr; gap:8px;}
+  }
+
+  /* ---------- Poll ---------- */
+  .poll-box{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:36px;
+  }
+  .poll-note{
+    color:var(--ink-muted);
+    font-size:0.85rem;
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .poll-options{display:flex; flex-direction:column; gap:14px;}
+  .poll-option{
+    position:relative;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:16px 18px;
+    cursor:pointer;
+    overflow:hidden;
+    transition: border-color 0.2s ease;
+  }
+  .poll-option:hover{border-color:var(--spotlight);}
+  .poll-option.voted{cursor:default;}
+  .poll-fill{
+    position:absolute; top:0; left:0; bottom:0;
+    background: linear-gradient(90deg, rgba(255,77,126,0.28), rgba(255,77,126,0.12));
+    width:0%;
+    transition: width 0.8s cubic-bezier(.2,.8,.2,1);
+    z-index:0;
+  }
+  .poll-row{
+    position:relative; z-index:1;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.98rem;
+  }
+  .poll-count{
+    font-family:'Space Mono', monospace;
+    font-size:0.85rem;
+    color:var(--spotlight);
+  }
+  .poll-status{
+    text-align:center; margin-top:18px;
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ink-muted);
+    min-height:18px;
+  }
+
+  /* ---------- Suggestion box ---------- */
+  .suggest-box{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:36px;
+  }
+  .suggest-form{
+    display:flex; flex-direction:column; gap:12px;
+    margin-bottom:32px;
+  }
+  .suggest-form input, .suggest-form textarea{
+    background:var(--void);
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:14px 16px;
+    border-radius:3px;
+    font-family:'Work Sans', sans-serif;
+    font-size:0.95rem;
+  }
+  .suggest-form input:focus, .suggest-form textarea:focus{
+    outline:none; border-color:var(--spotlight);
+  }
+  .suggest-form textarea{resize:vertical; min-height:80px;}
+  .suggest-submit{align-self:flex-end;}
+
+  .marquee-wrap{
+    border-top:1px solid var(--line);
+    padding-top:24px;
+  }
+  .marquee-label{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    margin-bottom:14px;
+  }
+  .idea-list{
+    display:flex; flex-direction:column; gap:10px;
+    max-height:260px; overflow-y:auto;
+  }
+  .idea-item{
+    display:flex; gap:12px;
+    padding:12px 14px;
+    background:var(--surface-2);
+    border-radius:3px;
+    font-size:0.9rem;
+  }
+  .idea-item .idea-from{
+    font-family:'Space Mono', monospace;
+    color:var(--marquee);
+    font-size:0.78rem;
+    white-space:nowrap;
+  }
+  .idea-empty{color:var(--ink-muted); font-size:0.9rem; font-style:italic;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    text-align:center;
+    padding:70px 24px 90px;
+    border-top:1px solid var(--line);
+    margin-top:40px;
+  }
+  footer h2{font-size:clamp(1.8rem, 5vw, 3rem); margin-bottom:14px;}
+  footer p{color:var(--ink-muted); margin-bottom:30px;}
+
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--void);}
+  ::-webkit-scrollbar-thumb{background:var(--surface-2); border-radius:4px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .curtain, .hero-content{transition:none !important;}
+  }
+
+  button:focus-visible, .poll-option:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--spotlight);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="curtain curtain-l" id="curtainL"></div>
+  <div class="curtain curtain-r" id="curtainR"></div>
+  <div class="spot-beam"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="eyebrow">Sri Kanchi Mahaswami Vidya Mandir · Cultural Council Election 2026</div>
+    <h1>Vote <em>Mohammed Armaan</em><br>for Cultural Secretary</h1>
+    <p class="sub">"A stage for every talent, an opportunity for every student."</p>
+    <div class="btn-row">
+      <a href="#program" class="btn primary">Read the manifesto</a>
+      <a href="#suggest" class="btn">Pitch your idea</a>
+    </div>
+  </div>
+</section>
+
+<div class="perf"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow">Why me</div>
+    <h2>The bridge candidate</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="big-num">6th–12th</div>
+      <p>Cultural Secretary is the one role that has to speak to the whole school at once — from a 6th grader's first talent show to a 12th grader's last fest. I'm in 11th: old enough to run things properly, young enough to remember what it's like to never get picked.</p>
+    </div>
+    <div class="about-text">
+      <p><strong>The problem:</strong> Cultural events at school tend to repeat the same formats, favor the same performers, and get announced with barely any notice.</p>
+      <p><strong>The fix:</strong> A cultural council that plans early, opens the stage wider, and actually asks students what they want — before deciding what the fest looks like.</p>
+      <p><strong>The promise:</strong> Every class gets a real shot. I'll represent students honestly — listening to your suggestions and working closely with teachers to actually bring good ideas to life.</p>
+    </div>
+  </div>
+</section>
+
+<div class="perf"></div>
+
+<!-- MANIFESTO -->
+<section id="program">
+  <div class="section-head">
+    <div class="eyebrow">The program</div>
+    <h2>Four acts, one term</h2>
+  </div>
+  <div class="program">
+    <div class="act">
+      <div class="act-label">Act I</div>
+      <div>
+        <h3>A stage for every talent</h3>
+        <p>Equal opportunities to participate, no matter your class or how "known" you are — and a welcoming environment for shy or first-time performers. Dance, music, drama, art, photography, public speaking, all of it counts.</p>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-label">Act II</div>
+      <div>
+        <h3>Fair play, every time</h3>
+        <p>Transparent auditions and selections, with clear criteria shared in advance — so everyone knows exactly how decisions are made.</p>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-label">Act III</div>
+      <div>
+        <h3>Bigger, bolder events</h3>
+        <p>Talent hunts, open mic sessions, themed cultural days, and inter-house competitions — events students actually get excited for.</p>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-label">Act IV</div>
+      <div>
+        <h3>Announcements you don't miss</h3>
+        <p>Timely updates and clear event schedules, so no one finds out about auditions a day too late.</p>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-label">Act V</div>
+      <div>
+        <h3>Your ideas, in the plan</h3>
+        <p>A real channel for student feedback and ideas — collected, taken seriously, and worked into future events together with teachers.</p>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-label">Act VI</div>
+      <div>
+        <h3>Events worth remembering</h3>
+        <p>Well-organized, enjoyable, and memorable — building teamwork, creativity, leadership, and school spirit along the way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="perf"></div>
+
+<!-- LIVE POLL -->
+<section id="poll">
+  <div class="section-head">
+    <div class="eyebrow">Your vote, before the vote</div>
+    <h2>Pick this year's headline event</h2>
+  </div>
+  <div class="poll-box">
+    <p class="poll-note">This is a live poll — every student who visits this page can vote once. Results update for everyone.</p>
+    <div class="poll-options" id="pollOptions"></div>
+    <div class="poll-status" id="pollStatus">Loading results…</div>
+  </div>
+</section>
+
+<div class="perf"></div>
+
+<!-- SUGGESTION BOX -->
+<section id="suggest">
+  <div class="section-head">
+    <div class="eyebrow">Got an idea?</div>
+    <h2>The stage is yours</h2>
+  </div>
+  <div class="suggest-box">
+    <div class="suggest-form">
+      <input type="text" id="ideaClass" placeholder="Your class (e.g. 8th B) — optional" maxlength="30">
+      <textarea id="ideaText" placeholder="What's one cultural event you wish this school had?" maxlength="200"></textarea>
+      <button class="btn primary suggest-submit" id="ideaSubmit">Submit idea</button>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee-label">Ideas from students so far</div>
+      <div class="idea-list" id="ideaList">
+        <p class="idea-empty">Loading ideas…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>See you at the ballot.</h2>
+  <p>Vote Mohammed Armaan Shoukath · Cultural Secretary · Class 11</p>
+  <a href="#poll" class="btn primary">Back to the poll</a>
+</footer>
+
+<script>
+// ---------- Curtain intro ----------
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('curtainL').classList.add('open');
+    document.getElementById('curtainR').classList.add('open');
+    document.getElementById('heroContent').classList.add('show');
+  }, 400);
+});
+
+// ---------- Live Poll ----------
+const POLL_OPTIONS = [
+  { id: 'talent_hunt', label: 'Talent Hunt' },
+  { id: 'open_mic', label: 'Open Mic Session' },
+  { id: 'themed_day', label: 'Themed Cultural Day' },
+  { id: 'house_battle', label: 'Inter-House Competition' }
+];
+
+let hasVoted = false;
+let votedOptionId = null;
+
+async function loadPollCounts() {
+  const counts = {};
+  for (const opt of POLL_OPTIONS) {
+    try {
+      const result = await window.storage.get('poll:' + opt.id, true);
+      counts[opt.id] = result ? parseInt(result.value, 10) || 0 : 0;
+    } catch (e) {
+      counts[opt.id] = 0;
+    }
+  }
+  return counts;
+}
+
+function renderPoll(counts) {
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const container = document.getElementById('pollOptions');
+  container.innerHTML = '';
+
+  POLL_OPTIONS.forEach(opt => {
+    const count = counts[opt.id] || 0;
+    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+    const div = document.createElement('div');
+    div.className = 'poll-option' + (hasVoted ? ' voted' : '');
+    div.innerHTML = `
+      <div class="poll-fill" style="width:${hasVoted ? pct : 0}%"></div>
+      <div class="poll-row">
+        <span>${opt.label}</span>
+        <span class="poll-count">${hasVoted ? pct + '% · ' + count : ''}</span>
+      </div>
+    `;
+    if (!hasVoted) {
+      div.addEventListener('click', () => castVote(opt.id));
+    }
+    container.appendChild(div);
+  });
+
+  document.getElementById('pollStatus').textContent = hasVoted
+    ? `${total} vote${total === 1 ? '' : 's'} so far — thanks for voting!`
+    : 'Tap an option to cast your vote.';
+}
+
+async function castVote(optionId) {
+  if (hasVoted) return;
+  hasVoted = true;
+  votedOptionId = optionId;
+  document.getElementById('pollStatus').textContent = 'Saving your vote…';
+
+  try {
+    const current = await window.storage.get('poll:' + optionId, true).catch(() => null);
+    const newCount = (current ? parseInt(current.value, 10) || 0 : 0) + 1;
+    await window.storage.set('poll:' + optionId, String(newCount), true);
+    const counts = await loadPollCounts();
+    renderPoll(counts);
+  } catch (e) {
+    document.getElementById('pollStatus').textContent = 'Could not save your vote — try again.';
+    hasVoted = false;
+  }
+}
+
+(async function initPoll() {
+  const counts = await loadPollCounts();
+  renderPoll(counts);
+})();
+
+// ---------- Suggestion box ----------
+async function loadIdeas() {
+  const listEl = document.getElementById('ideaList');
+  try {
+    const listResult = await window.storage.list('idea:', true);
+    const keys = listResult ? listResult.keys : [];
+    if (!keys || keys.length === 0) {
+      listEl.innerHTML = '<p class="idea-empty">No ideas yet — be the first to pitch one.</p>';
+      return;
+    }
+    const items = [];
+    for (const key of keys) {
+      try {
+        const r = await window.storage.get(key, true);
+        if (r) items.push(JSON.parse(r.value));
+      } catch (e) { /* skip broken entry */ }
+    }
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    listEl.innerHTML = '';
+    items.slice(0, 40).forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'idea-item';
+      div.innerHTML = `<span class="idea-from">${escapeHtml(item.from || 'Anon')}</span><span>${escapeHtml(item.text)}</span>`;
+      listEl.appendChild(div);
+    });
+  } catch (e) {
+    listEl.innerHTML = '<p class="idea-empty">Couldn\'t load ideas right now.</p>';
+  }
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+document.getElementById('ideaSubmit').addEventListener('click', async () => {
+  const textEl = document.getElementById('ideaText');
+  const classEl = document.getElementById('ideaClass');
+  const text = textEl.value.trim();
+  if (!text) { textEl.focus(); return; }
+
+  const btn = document.getElementById('ideaSubmit');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  try {
+    const key = 'idea:' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    const payload = JSON.stringify({
+      text: text.slice(0, 200),
+      from: (classEl.value.trim() || 'Anon').slice(0, 30),
+      ts: Date.now()
+    });
+    await window.storage.set(key, payload, true);
+    textEl.value = '';
+    classEl.value = '';
+    await loadIdeas();
+  } catch (e) {
+    alert('Could not submit your idea — please try again.');
+  } finally {
+    btn.textContent = 'Submit idea';
+    btn.disabled = false;
+  }
+});
+
+loadIdeas();
+</script>
+
+</body>
+</html>
